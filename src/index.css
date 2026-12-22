@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-paper text-ink antialiased; font-family: Inter, system-ui, sans-serif; }
+[dir='rtl'] body { font-family: Cairo, system-ui, sans-serif; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-white; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold hover:border-navy disabled:opacity-30; }
+  .btn-primary { @apply border-navy bg-navy text-white; }
+  .field { @apply mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-line bg-white px-3 font-normal; }
+  .shell { @apply flex flex-col lg:h-[calc(100dvh-64px)] lg:flex-row; }
+  .panel { @apply order-2 flex min-h-0 flex-col border-line bg-white lg:order-1 lg:w-[420px] lg:border-e; }
+  .mapbox { @apply order-1 h-[42dvh] lg:order-2 lg:h-full lg:flex-1; }
+}
+
+:focus-visible { outline: 3px solid #1E3A5F; outline-offset: 2px; }
+.leaflet-tile-pane { filter: grayscale(1) brightness(1.05) contrast(.92); }
+.pin { background: none; border: 0; }
+.pulse { animation: pulse 1.6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+.flow { animation: flow 1.2s linear infinite; }
+@keyframes pulse { from { transform: scale(.7); opacity: .8 } to { transform: scale(1.3); opacity: 0 } }
+@keyframes flow { to { stroke-dashoffset: -24 } }
+@media (prefers-reduced-motion: reduce) { .pulse, .flow { animation: none } }
+.sign { display: block; width: 100%; padding: 20px; color: #fff; background: #1E3A5F; border-radius: 12px; outline: 2px solid rgb(255 255 255 / .8); outline-offset: -7px; }
+.sign-hot, .sign:focus-visible { box-shadow: 0 0 0 4px #D97706; }
